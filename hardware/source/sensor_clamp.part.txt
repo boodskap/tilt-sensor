@@ -1,0 +1,22 @@
+partdown 3
+part "Board clamp" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // z = 0 is the top of the tilt board. The clamp touches only the board's four corners
+  param thick = 2.4 mm in 2..2.5 mm "Thickness"
+  sketch plan on xy(1.2 mm) { outline = rect(37 mm, 25.8 mm, center: [15.6 mm, 0], corner: 2 mm) }
+  body = extrude(plan, thick)
+  // Open in the middle and round the header
+  sketch window_plan on body.top {
+    window = rect(18 mm, 17.4 mm, center: [16.5 mm, 0], corner: 1 mm)
+    header_gap = rect(14 mm, 15.9 mm, center: [2 mm, 0])
+  }
+  window = cut(window_plan)
+  sketch pad_plan on body.bottom { pads = repeat(rect(3.4 mm, 3.4 mm), at: [[5 mm, 10.8 mm], [5 mm, -10.8 mm], [26.6 mm, 10.8 mm], [26.6 mm, -10.8 mm]]) }
+  pads = extrude(pad_plan, 1.2 mm)
+  screws = hole(body.top, at: [[-0.3 mm, 10.5 mm], [-0.3 mm, -10.5 mm], [31.5 mm, 9 mm], [31.5 mm, -9 mm]], d: 2.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [28 mm, 0])
+}

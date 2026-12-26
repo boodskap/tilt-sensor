@@ -1,0 +1,81 @@
+partdown 3
+part "Tilt mount" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 8, infill: 100)
+  or made by print(walls: 8, infill: 100), material "PETG", warning "Weaker than ASA on a hot day, and not tested"
+
+  // why: metal close behind the antenna spoils its range. With 30 mm here, the antenna in the
+  // hood's far wall is about 85 mm from the post, near a quarter of the radio's 347 mm wave.
+  param gap = 30 mm in 15..50 mm "From the post plate to the case"
+  param shelf_t = 17 mm in 16..22 mm "Shelf thickness"
+  param pocket_d = 10.5 mm in 9..12 mm "Depth of the tilt board's pocket"
+  param plate_t = 11 mm in 6..12 mm "Post plate thickness"
+  param plate_w = 92 mm in 88..120 mm "Post plate width"
+  param plate_h = 122 mm in 122..160 mm "Post plate height"
+  param rise = 38 mm in 38..60 mm "Plate above the shelf, for the upper band"
+  param wedge = 14 mm in 4..18 mm "Corner between shelf and plate"
+  param nose = 26 mm in 4..40 mm "Depth of the cheeks at the front"
+  let front_y = -base.width / 2
+  let plate_y = base.width / 2 + gap
+  let back_y = plate_y + plate_t
+
+  // Shelf that the case stands on
+  sketch shelf_plan on xy { outline = rect(base.length, back_y - front_y, center: [0, (back_y + front_y) / 2], corner: [8 mm, 8 mm, 0, 0]) }
+  shelf = extrude(shelf_plan, shelf_t, down: true)
+  // Plate that goes against the post
+  sketch plate_plan on xz(-back_y) { outline = rect(plate_w, plate_h + rise, center: [0, (rise - plate_h) / 2], corner: 6 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // Fills the corner, so that the shelf does not tear off the plate
+  sketch wedge_plan on yz(-base.length / 2) { corner_fill = polygon([[plate_y + 1 mm, -1 mm], [plate_y + 1 mm, wedge], [plate_y, wedge], [plate_y - wedge, 0], [plate_y - wedge, -1 mm]]) }
+  corner_fill = extrude(wedge_plan, base.length)
+  // Two cheeks carry the shelf
+  sketch cheek_plan on yz(25 mm) { cheek = polygon([[plate_y + 1 mm, -shelf_t + 1 mm], [plate_y + 1 mm, -78 mm], [plate_y - 4 mm, -78 mm], [front_y + 4 mm, -shelf_t - nose], [front_y + 4 mm, -shelf_t + 1 mm]]) }
+  cheek = extrude(cheek_plan, 10 mm)
+  other_cheek = mirror(cheek, across: yz)
+
+  // Shallow channel, so that the plate sits firmly on a round pipe of 48 mm or more
+  sketch channel_plan on plate.start { channel = rect(24 mm, plate_h + rise + 2 mm, center: [0, (rise - plate_h) / 2]) }
+  channel = cut(channel_plan, depth: 3.5 mm)
+
+  // Pocket for the tilt board, closed by the case's base. The board is screwed to the mount itself and
+  // not to the case, so that nothing soft lies between it and the pole
+  sketch pocket_plan on xy { pocket = rect(49 mm, 26.4 mm, center: [10 mm, 0], corner: 2 mm) }
+  pocket = cut(pocket_plan, depth: pocket_d)
+  // Four small pads carry the board's corners and leave room for its solder joints
+  sketch pad_plan on xy(-pocket_d) { pads = repeat(rect(4 mm, 4.6 mm), at: [[5 mm, 11 mm], [5 mm, -11 mm], [26.4 mm, 11 mm], [26.4 mm, -11 mm]]) }
+  pads = extrude(pad_plan, 2.5 mm)
+  // Posts for the clamp's screws, beside the board
+  sketch boss_plan on xy(-pocket_d) { bosses = repeat(circle(d: 5.6 mm), at: [[-0.3 mm, 10.7 mm], [-0.3 mm, -10.7 mm], [31.5 mm, 9 mm], [31.5 mm, -9 mm]]) }
+  bosses = extrude(boss_plan, 4.9 mm)
+  // Slopes, so that the two posts on the far side print without supports
+  sketch ramp_plan on yz(-3.1 mm) { ramp = polygon([[-10.7 mm, -pocket_d - 0.5 mm], [-3 mm, -pocket_d - 0.5 mm], [-3 mm, -pocket_d], [-7.9 mm, 4.9 mm - pocket_d], [-10.7 mm, 4.9 mm - pocket_d]]) }
+  near_ramp = extrude(ramp_plan, 5.6 mm)
+  sketch far_ramp_plan on yz(28.7 mm) { ramp = polygon([[-9 mm, -pocket_d - 0.5 mm], [-1.3 mm, -pocket_d - 0.5 mm], [-1.3 mm, -pocket_d], [-6.2 mm, 4.9 mm - pocket_d], [-9 mm, 4.9 mm - pocket_d]]) }
+  far_ramp = extrude(far_ramp_plan, 5.6 mm)
+  sketch pilot_plan on xy(-pocket_d + 4.9 mm) { pilots = repeat(circle(d: 2.1 mm), at: [[-0.3 mm, 10.7 mm], [-0.3 mm, -10.7 mm], [31.5 mm, 9 mm], [31.5 mm, -9 mm]]) }
+  clamp_pilots = cut(pilot_plan, depth: 8.6 mm)
+  // Lets damp air out, at the end away from the board
+  weep_hole = hole(shelf.end, at: [[-12 mm, 0, -shelf_t]], d: 2 mm)
+
+  // STANDARD MOUNT: M2.5 x 20 mm screws come up through the shelf into the case's base. Their heads sit
+  // below the pocket's floor
+  frame heads = place(origin: [0, 0, -14 mm], z: [0, 0, -1], x: [1, 0, 0])
+  mount = hole(heads, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, countersink_d: 5.8 mm)
+  // Eases the corners where the load runs from the cheeks into the plate
+  cheek_roots = fillet(edges(plate.end + shelf.bottom, cheek.sides + cheek.start + cheek.end + other_cheek, concave), 3 mm)
+  // Four screws of 5 mm, for a wall or a flat steel post
+  screws = hole(plate.end, at: [[-17 mm, plate_y, -26 mm], [17 mm, plate_y, -26 mm], [-17 mm, plate_y, -99 mm], [17 mm, plate_y, -99 mm]], d: 5.5 mm)
+  // Or two steel bands up to 13 mm wide around the post, one above the shelf and one below the cheeks
+  sketch band_plan on xz(-plate_y) { bands = repeat(rect(3.5 mm, 14 mm, corner: 1 mm), at: [[-40.5 mm, 26 mm], [40.5 mm, 26 mm], [-40.5 mm, -100 mm], [40.5 mm, -100 mm]]) }
+  bands = cut(band_plan)
+  // A screwdriver reaches the two back screws of the hood through these, before the bracket goes on the post
+  tool_holes = hole(plate.start, at: [[-26 mm, back_y, 6.75 mm], [26 mm, back_y, 6.75 mm]], d: 6.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame board_seat = place(origin: [15.7 mm, 0, 2.5 mm - pocket_d], z: [0, 0, 1])
+  frame clamp_seat = place(origin: [0, 0, 4.1 mm - pocket_d], z: [0, 0, 1])
+  frame post_face = place(origin: [0, back_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [22 mm, -40 mm])
+}

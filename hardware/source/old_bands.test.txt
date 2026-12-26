@@ -1,0 +1,87 @@
+{
+ "title": "On a pipe, 10 years",
+ "format": "5.159",
+ "target": 2,
+ "body": "tilt_mount",
+ "inputs": [
+  "tilt_mount.gap",
+  "tilt_mount.shelf_t",
+  "tilt_mount.pocket_d",
+  "base.width"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=dmcavky2166136261;axis=z;parts=0e5qy,1,1 5gjkq,1,1 acm94,1,0 ddtuj,1,1 f15ex,1,0 hzqgs,1,1 i603r,1,1 ojxsz,1,1 rvfg0,1,1 stak5,1,1 uojy0,5,0;0e5qy:contact=-46,46,-2.9,34.1 -23,64,-12.9,12.9 -122,38,-6.4,-2.8;5gjkq:contact=-46,46,-37,37 -23,64,-23,23 -122,38,3,38;ddtuj:contact=-46,46,18.1,25.7 -23,64,-10.5,10.5 -122,38,9.8,13.8;hzqgs:contact=-46,46,-3,28.4 -23,64,-12.7,12.7 -122,38,-8,-1.4;i603r:contact=-46,46,11,32 -23,64,-11,11 -122,38,17.4,35.1;ojxsz:contact=-46,46,-37,37 -23,64,-23,23 -122,38,0,9.3;rvfg0:contact=-46,46,-34.3,34.3 -23,64,-20.3,20.3 -122,38,9.3,17.4;stak5:contact=-46,46,-17.5,17.5 -23,64,-15,15 -122,38,9.8,14.8;tilt_mount.gap @ tilt_mount.gap:mm1:30 @ tilt_mount.gap=30;tilt_mount.shelf_t @ tilt_mount.shelf_t:mm1:17 @ tilt_mount.shelf_t=17;tilt_mount.pocket_d @ tilt_mount.pocket_d:mm1:10.5 @ tilt_mount.pocket_d=10.5;base.width @ base.width:mm1:46 @ base.width=46;ojxsz:layout=3400,0,0,0,4.6,92,87,160;#=k1qd22",
+  "strength": "formed=",
+  "answer": "source=dmcavky2166136261;axis=z;solid=2192293841;strength=46744378;up=[0,0,1];asked=871893698;seconds=21",
+  "edges": "1r513ue=x -15~-12 -46~-12 near max0:-14.25 max:-12|screws hole [0,1,0] from [-19.75,53,-101.75] to [-14.25,64,-96.25] 0t7z-lbb2-314-3449-tnwv-@pldu;3fczp5=x 12~15 12~46 near min0:14.25 min:12|screws hole [0,1,0] from [14.25,53,-101.75] to [19.75,64,-96.25] 0t7z-em1k-314-eba2-1jy2-@nujd;1azz6ft=x 0~0 -16.4~16.4 median max0:2.49 min:-16.4,y 0~0 -17.4~17.4 middle max0:-7.9 min1:7.9,z 41.4~41.4 -12.5~0 near max:0 max:0|bosses convex [0,0,1] from [-3.09,-13.2,-10.5] to [2.49,-7.9,-5.6] 0t7z-lbb2-248-yte1-es9d-@y94u|bosses convex [0,0,1] from [-3.09,7.9,-10.5] to [2.49,13.2,-5.6] 0t7z-nz28-248-afzr-h3j3-@euzh"
+ },
+ "partBox": [
+  [-46,-23,-122],
+  [46,64,38]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Band 1",
+   "faces": [
+    "bands flat [-1,0,0] from [-38.75,53,20] to [-38.75,64,32] 0t7z-c520-100-v5lm-9obj-@xjxa"
+   ]
+  },
+  {
+   "name": "Band 2",
+   "faces": [
+    "bands flat [1,0,0] from [38.75,53,20] to [38.75,64,32] 0t7z-nsam-100-5gn1-3knw-@70mo"
+   ]
+  },
+  {
+   "name": "Band 3",
+   "faces": [
+    "bands flat [-1,0,0] from [-38.75,53,-106] to [-38.75,64,-94] 0t7z-lbb2-100-thqa-rmbj-@x1i0"
+   ]
+  },
+  {
+   "name": "Band 4",
+   "faces": [
+    "bands flat [1,0,0] from [38.75,53,-106] to [38.75,64,-94] 0t7z-em1k-100-9ifh-owxg-@o5ea"
+   ]
+  },
+  {
+   "name": "Pipe left",
+   "faces": [
+    "shelf flat [0,1,0] from [-46,64,-122] to [-12,64,38] 0t7z-m3x4-96-y7zy-@iqia"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-15 mm","-12 mm"]
+   }
+  },
+  {
+   "name": "Pipe right",
+   "faces": [
+    "shelf flat [0,1,0] from [12,64,-122] to [46,64,38] 0t7z-s0yb-96-ovqz-@iqia"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["12 mm","15 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "mount hole [0,0,-1] from [-16.4,-17.4,-12.5] to [-13.6,-14.6,0] 0t7z-f0ke-314-x10l-ll88-@4njq",
+    "mount hole [0,0,-1] from [-16.4,14.6,-12.5] to [-13.6,17.4,0] 0t7z-uky2-314-bbxg-5p57-@fg5r",
+    "mount hole [0,0,-1] from [13.6,-17.4,-12.5] to [16.4,-14.6,0] 0t7z-s3sa-314-ll88-x10l-@6ze5",
+    "mount hole [0,0,-1] from [13.6,14.6,-12.5] to [16.4,17.4,0] 0t7z-vgla-314-5p57-bbxg-@14yg"
+   ],
+   "through": [0,0,"41.4 mm"],
+   "force": [0,0,"-3 N"],
+   "supports": false
+  }
+ ]
+}

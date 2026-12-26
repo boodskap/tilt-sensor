@@ -1,0 +1,56 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "tilt_mount": "blue",
+  "tray": "teal",
+  "clamp": "teal",
+  "tilt_board": "board",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "heat_switch": "cream",
+  "spacers": "white",
+  "wire_sleeve": "white"
+ },
+ "cutaway": {
+  "cut": ["hood", "base", "shade", "spacers", "wire_sleeve", "tray", "tilt_mount", "panel", "clamp"],
+  "plane": {"axis": "y", "at": 0, "remove": "-"},
+  "view": [-0.3, -1, 0.2],
+  "scene": [
+   {"name": "pole", "cylinder": [24.15, 330], "axis": "z", "at": [0, 84.96, -35], "look": "grey"},
+   {"name": "band", "box": [84, 1, 13], "at": [0, 52.4, 26], "look": "steel"},
+   {"name": "band_low", "box": [84, 1, 13], "at": [0, 52.4, -100], "look": "steel"},
+   {"name": "ring", "cylinder": [25, 13], "axis": "z", "at": [0, 84.96, 26], "look": "steel"},
+   {"name": "ring_low", "cylinder": [25, 13], "axis": "z", "at": [0, 84.96, -100], "look": "steel"}
+  ],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery"],
+   "hood": ["Printed hood", "sheds rain"],
+   "radio": ["XIAO + LoRa radio", "sends the angle"],
+   "battery": ["LiPo battery", "under the tray"],
+   "tilt_board": ["Tilt board", "clamped to the mount itself"],
+   "clamp": ["Board clamp", "holds the four corners"],
+   "tilt_mount": ["Tilt mount", "stiff, one solid print"],
+   "band_low": ["Two steel bands", "always both, or four screws"],
+   "pole": ["Pole", "from 48 mm thick"]
+  }
+ },
+ "exploded": {
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", "radio", "tray", ["battery", "heat_switch"], "base", "clamp", "tilt_board", "tilt_mount"],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm", "r"],
+   "shade": ["Sunshade", "printed", "r"],
+   "spacers": ["Spacers", "printed, air gap for cooling", "r"],
+   "hood": ["Hood", "printed", "r"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz", "r"],
+   "tray": ["Tray", "printed", "r"],
+   "battery": ["LiPo battery", "500 mAh, protected", "l"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C", "r"],
+   "base": ["Base", "printed", "r"],
+   "clamp": ["Board clamp", "printed", "l"],
+   "tilt_board": ["Tilt board", "EVAL-ADXL355-PMDZ", "r"],
+   "tilt_mount": ["Tilt mount", "printed solid, with the pocket", "r"]
+  }
+ }
+}

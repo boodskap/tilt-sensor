@@ -1,0 +1,23 @@
+partdown 3
+part "Tilt board" {
+  bought
+  designation "Analog Devices EVAL-ADXL355-PMDZ, ADXL355 accelerometer on a Pmod board"
+  mass 5 g
+  color "#2f6b4f"
+  // rough: the maker states about 2.5 x 2.5 cm. The header's place and size are the usual ones for a Pmod board
+  param size = 25.4 mm in 20..30 mm "Length and width"
+  sketch plan on xy { outline = rect(size, size) }
+  board = extrude(plan, 1.6 mm)
+  // The chip
+  sketch chip_plan on board.top { chip = rect(6 mm, 5.6 mm, center: [3 mm, 0]) }
+  chip = extrude(chip_plan, 2.1 mm)
+  // Header with two rows of six pins, lying down and pointing off the board
+  sketch header_plan on board.top { block = rect(5 mm, 15.24 mm, center: [2.5 mm - size / 2, 0]) }
+  header = extrude(header_plan, 5 mm)
+  sketch pin_plan on yz(-size / 2 + 1 mm) {
+    low = repeat(rect(0.64 mm, 0.64 mm), at: [[-6.35 mm, 2.9 mm], [-3.81 mm, 2.9 mm], [-1.27 mm, 2.9 mm], [1.27 mm, 2.9 mm], [3.81 mm, 2.9 mm], [6.35 mm, 2.9 mm]])
+    high = repeat(rect(0.64 mm, 0.64 mm), at: [[-6.35 mm, 5.44 mm], [-3.81 mm, 5.44 mm], [-1.27 mm, 5.44 mm], [1.27 mm, 5.44 mm], [3.81 mm, 5.44 mm], [6.35 mm, 5.44 mm]])
+  }
+  pins = extrude(pin_plan, 7 mm, down: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
